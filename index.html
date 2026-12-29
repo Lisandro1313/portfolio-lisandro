@@ -125,7 +125,7 @@
   <h2 class="sec" data-i18n="about.sec">Sobre mí</h2>
   <h3 class="title" data-i18n="about.title">Desarrollador full-stack que termina y despliega</h3>
   <p style="max-width:740px;color:var(--muted);font-size:17px" data-i18n="about.body">
-    Trabajo el ciclo completo: relevamiento, diseño, desarrollo, pruebas y puesta en producción. Hice sistemas internos para la <strong>Municipalidad de La Plata</strong> (gestión de programas sociales, dashboards, trazabilidad) y proyectos freelance de e-commerce, fintech, e-learning, apps móviles y juegos. Me muevo cómodo tanto en el <strong>frontend</strong> (React, Next.js, TypeScript) como en el <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL) y en el deploy.
+    Hoy trabajo en remoto para dos productos del exterior: un marketplace de servicios en <strong>Estados Unidos</strong> y un SaaS inmobiliario en <strong>Canadá</strong>. También hice los sistemas internos con los que la <strong>Municipalidad de La Plata</strong> gestiona sus programas sociales, y proyectos freelance de e-commerce, fintech, e-learning, apps móviles y juegos. Me muevo cómodo tanto en el <strong>frontend</strong> (React, Next.js, TypeScript) como en el <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL) y en el deploy.
   </p>
 </div></section>
 
@@ -154,24 +154,30 @@
   <div class="grid">
 
     <div class="proj">
+      <div class="emoji">🛠️</div>
+      <span class="tag" data-i18n="projUs.tag">Trabajo remoto · EE. UU.</span>
+      <h4 data-i18n="projUs.title">Marketplace de servicios</h4>
+      <p data-i18n="projUs.desc">365 pull requests integrados y más de 610 revisiones de código en tres apps Next.js y una API NestJS. Suscripciones y cobros con Stripe, control de concurrencia en PostgreSQL, permisos y controles de CI.</p>
+      <div class="stack"><span>Next.js</span><span>NestJS</span><span>TypeScript</span><span>PostgreSQL</span><span>Stripe</span></div>
+      <div class="links"><span class="priv" data-i18n="link.private">🔒 Repo privado (cliente confidencial)</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="emoji">🏢</div>
+      <span class="tag" data-i18n="projCa.tag">Trabajo remoto · Canadá</span>
+      <h4 data-i18n="projCa.title">SaaS inmobiliario</h4>
+      <p data-i18n="projCa.desc">Pagos, reservas de unidades, webhooks firmados e integraciones con CRMs como Zoho, Pipedrive, Yardi y HubSpot, en un producto en producción.</p>
+      <div class="stack"><span>Next.js</span><span>TypeScript</span><span>MongoDB</span><span>Stripe</span><span>Webhooks</span></div>
+      <div class="links"><span class="priv" data-i18n="link.private">🔒 Repo privado (cliente confidencial)</span></div>
+    </div>
+
+    <div class="proj">
       <div class="emoji">🍽️</div>
       <span class="tag" data-i18n="proj1.tag">Sistema de gestión · Municipal</span>
       <h4 data-i18n="proj1.title">SIGAM — Gestión Alimentaria Municipal</h4>
       <p data-i18n="proj1.desc">Sistema integral de gestión pública: beneficiarios, stock, remitos, depósitos, casos críticos, reportes y paneles de control. En producción, con más de 5.400 beneficiarios y 7.600 remitos, y lectura de planillas en papel con IA.</p>
       <div class="stack"><span>React</span><span>TypeScript</span><span>NestJS</span><span>PostgreSQL</span><span>Prisma</span></div>
       <div class="links"><span class="priv" data-i18n="proj1.link">🔒 Proyecto privado (gobierno)</span></div>
-    </div>
-
-    <div class="proj">
-      <div class="emoji">🎮</div>
-      <span class="tag" data-i18n="proj2.tag">Juego HTML5</span>
-      <h4>Penales Mundial 2026</h4>
-      <p data-i18n="proj2.desc">Juego de penales con fase de grupos y eliminatorias: elegís tu selección, pateás y atajás. Canvas puro, sin dependencias, responsive. Publicado en portal de juegos.</p>
-      <div class="stack"><span>JavaScript</span><span>Canvas</span><span>HTML5</span></div>
-      <div class="links">
-        <a class="demo" href="https://penales-mundial.vercel.app" target="_blank" rel="noopener" data-i18n="link.play">▶ Jugar demo</a>
-        <a href="https://github.com/Lisandro1313/penales-mundial" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
-      </div>
     </div>
 
     <div class="proj">
@@ -215,6 +221,18 @@
       <div class="stack"><span>JavaScript</span><span>Tiempo real</span><span>Roles</span></div>
       <div class="links">
         <a href="https://github.com/Lisandro1313/turneroMunicipal" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="emoji">🎮</div>
+      <span class="tag" data-i18n="proj2.tag">Juego HTML5</span>
+      <h4>Penales Mundial 2026</h4>
+      <p data-i18n="proj2.desc">Juego de penales con fase de grupos y eliminatorias: elegís tu selección, pateás y atajás. Canvas puro, sin dependencias, responsive. Publicado en portal de juegos.</p>
+      <div class="stack"><span>JavaScript</span><span>Canvas</span><span>HTML5</span></div>
+      <div class="links">
+        <a class="demo" href="https://penales-mundial.vercel.app" target="_blank" rel="noopener" data-i18n="link.play">▶ Jugar demo</a>
+        <a href="https://github.com/Lisandro1313/penales-mundial" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
       </div>
     </div>
 
@@ -280,9 +298,12 @@
       "hero.btnProjects": "Ver proyectos", "hero.btnContact": "Contactarme", "hero.btnCV": "Descargar CV",
       "hero.meta1": "📍 La Plata, Argentina", "hero.meta2": "🌐 Inglés B2", "hero.meta3": "🎓 Analista Programador (UNLP) · Lic. en Sistemas en curso",
       "about.sec": "Sobre mí", "about.title": "Desarrollador full-stack que termina y despliega",
-      "about.body": "Trabajo el ciclo completo: relevamiento, diseño, desarrollo, pruebas y puesta en producción. Hice sistemas internos para la <strong>Municipalidad de La Plata</strong> (gestión de programas sociales, dashboards, trazabilidad) y proyectos freelance de e-commerce, fintech, e-learning, apps móviles y juegos. Me muevo cómodo tanto en el <strong>frontend</strong> (React, Next.js, TypeScript) como en el <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL) y en el deploy.",
+      "about.body": "Hoy trabajo en remoto para dos productos del exterior: un marketplace de servicios en <strong>Estados Unidos</strong> y un SaaS inmobiliario en <strong>Canadá</strong>. También hice los sistemas internos con los que la <strong>Municipalidad de La Plata</strong> gestiona sus programas sociales, y proyectos freelance de e-commerce, fintech, e-learning, apps móviles y juegos. Me muevo cómodo tanto en el <strong>frontend</strong> (React, Next.js, TypeScript) como en el <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL) y en el deploy.",
       "skills.sec": "Stack", "skills.title": "Tecnologías que uso", "skills.frontend": "Frontend", "skills.backend": "Backend", "skills.db": "Bases de datos", "skills.tools": "Herramientas & Prácticas",
       "projects.sec": "Portfolio", "projects.title": "Proyectos seleccionados",
+      "projUs.tag": "Trabajo remoto · EE. UU.", "projUs.title": "Marketplace de servicios", "projUs.desc": "365 pull requests integrados y más de 610 revisiones de código en tres apps Next.js y una API NestJS. Suscripciones y cobros con Stripe, control de concurrencia en PostgreSQL, permisos y controles de CI.",
+      "projCa.tag": "Trabajo remoto · Canadá", "projCa.title": "SaaS inmobiliario", "projCa.desc": "Pagos, reservas de unidades, webhooks firmados e integraciones con CRMs como Zoho, Pipedrive, Yardi y HubSpot, en un producto en producción.",
+      "link.private": "🔒 Repo privado (cliente confidencial)",
       "proj1.tag": "Sistema de gestión · Municipal", "proj1.title": "SIGAM — Gestión Alimentaria Municipal", "proj1.desc": "Sistema integral de gestión pública: beneficiarios, stock, remitos, depósitos, casos críticos, reportes y paneles de control. En producción, con más de 5.400 beneficiarios y 7.600 remitos, y lectura de planillas en papel con IA.", "proj1.link": "🔒 Proyecto privado (gobierno)",
       "proj2.tag": "Juego HTML5", "proj2.desc": "Juego de penales con fase de grupos y eliminatorias: elegís tu selección, pateás y atajás. Canvas puro, sin dependencias, responsive. Publicado en portal de juegos.",
       "proj3.title": "Calculadoras Laborales", "proj3.desc": "Suite de calculadoras (aguinaldo, sueldo neto, indemnización, vacaciones, horas extra) optimizada para SEO y monetizada con anuncios. Next.js estático, rápido.",
@@ -307,9 +328,12 @@
       "hero.btnProjects": "View projects", "hero.btnContact": "Contact me", "hero.btnCV": "Download CV",
       "hero.meta1": "📍 La Plata, Argentina", "hero.meta2": "🌐 English B2", "hero.meta3": "🎓 Programmer Analyst (UNLP) · BSc in Systems in progress",
       "about.sec": "About me", "about.title": "Full-stack developer who finishes and ships",
-      "about.body": "I work the full cycle: requirements, design, development, testing and deployment. I built internal systems for the <strong>Municipality of La Plata</strong> (social-program management, dashboards, traceability) and freelance projects in e-commerce, fintech, e-learning, mobile apps and games. I'm comfortable both on the <strong>frontend</strong> (React, Next.js, TypeScript) and the <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL), as well as deployment.",
+      "about.body": "I currently work remotely on two products abroad: a services marketplace in the <strong>United States</strong> and a real estate SaaS in <strong>Canada</strong>. I also built the internal systems the <strong>Municipality of La Plata</strong> uses to run its social programs, and freelance projects in e-commerce, fintech, e-learning, mobile apps and games. I'm comfortable both on the <strong>frontend</strong> (React, Next.js, TypeScript) and the <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL), as well as deployment.",
       "skills.sec": "Stack", "skills.title": "Technologies I use", "skills.frontend": "Frontend", "skills.backend": "Backend", "skills.db": "Databases", "skills.tools": "Tools & Practices",
       "projects.sec": "Portfolio", "projects.title": "Selected projects",
+      "projUs.tag": "Remote work · US", "projUs.title": "Services marketplace", "projUs.desc": "365 merged pull requests and 610+ code reviews across three Next.js apps and a NestJS API. Stripe subscriptions and billing, concurrency control in PostgreSQL, permissions and CI checks.",
+      "projCa.tag": "Remote work · Canada", "projCa.title": "Real estate SaaS", "projCa.desc": "Payments, unit holds, signed webhooks and integrations with CRMs such as Zoho, Pipedrive, Yardi and HubSpot, in a live product.",
+      "link.private": "🔒 Private repo (confidential client)",
       "proj1.tag": "Management system · Government", "proj1.title": "SIGAM — Municipal Food Management", "proj1.desc": "Comprehensive public-management system: beneficiaries, stock, delivery notes, warehouses, critical cases, reports and control panels. In production with 5,400+ beneficiaries and 7,600+ delivery notes, and AI reading of paper forms.", "proj1.link": "🔒 Private project (government)",
       "proj2.tag": "HTML5 Game", "proj2.desc": "Penalty shootout game with group stage and knockouts: pick your national team, shoot and save. Pure canvas, no dependencies, responsive. Published on a games portal.",
       "proj3.title": "Labor Calculators", "proj3.desc": "Suite of calculators (bonus, net salary, severance, vacation, overtime) optimized for SEO and monetized with ads. Static Next.js, fast.",

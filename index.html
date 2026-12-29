@@ -112,6 +112,7 @@
   <div class="cta">
     <a class="btn primary" href="#proyectos" data-i18n="hero.btnProjects">Ver proyectos</a>
     <a class="btn ghost" href="mailto:lism.etcheverry@gmail.com" data-i18n="hero.btnContact">Contactarme</a>
+    <a class="btn ghost" id="cv" href="/cv-es.pdf" target="_blank" rel="noopener" data-i18n="hero.btnCV">Descargar CV</a>
   </div>
   <div class="meta">
     <span data-i18n="hero.meta1">📍 La Plata, Argentina</span>
@@ -334,6 +335,7 @@
       if(dict[k] !== undefined) el.innerHTML = dict[k];
     });
     if(dict.__title) document.title = dict.__title;
+    document.getElementById('cv').href = '/cv-' + lang + '.pdf';
     document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
     try { localStorage.setItem('lang', lang); } catch(e){}
   }

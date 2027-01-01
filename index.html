@@ -29,8 +29,8 @@
   <div class="wrap">
     <a class="brand" href="#hero">Lisandro Etcheverry</a>
     <nav aria-label="Sections" data-t-label="nav">
-      <a href="#solved" data-t="nav1">What I've solved</a>
       <a href="#projects" data-t="nav2">Projects</a>
+      <a href="#solved" data-t="nav1">What I've solved</a>
       <a href="#experience" data-t="nav3">Experience</a>
       <a href="#contact" data-t="nav4">Contact</a>
     </nav>
@@ -55,6 +55,57 @@
         <p class="social"><a href="https://github.com/Lisandro1313">GitHub</a><a href="https://www.linkedin.com/in/lisandro-etcheverry1/">LinkedIn</a></p>
       </div>
       <img class="photo" src="/img/lisandro.webp" width="632" height="632" alt="Portrait of Lisandro Etcheverry" data-t-alt="foto" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="featured" id="projects">
+    <div class="wrap">
+      <h2 data-t="big.t">What I've spent the most time on</h2>
+      <p class="subtitle" data-t="big.b">SIGAM and the game have private code. The SIGAM and CatDog screenshots use made-up data.</p>
+
+      <article class="feature">
+        <div class="shots">
+          <img src="/img/sigam-warehouses.webp" width="1600" height="1000" loading="lazy" alt="SIGAM warehouse board, with deliveries per month and overdue notes" data-t-alt="img.s1">
+          <img src="/img/sigam-schedule.webp" width="1000" height="625" loading="lazy" alt="SIGAM weekly delivery schedule" data-t-alt="img.s2">
+          <img src="/img/sigam-stock.webp" width="1000" height="625" loading="lazy" alt="SIGAM stock screen with low stock alerts" data-t-alt="img.s3">
+        </div>
+        <div>
+          <h3>SIGAM</h3>
+          <p data-t="b1.a">Runs food deliveries to community kitchens from start to finish: stock in two warehouses, schedules, delivery notes, drivers, reports and an audit log.</p>
+          <p data-t="b1.b">Stock is taken off only if there is enough left, inside one transaction, so the same goods can't be promised twice.</p>
+          <p class="facts" data-t="b1.c">1,400+ commits, 150 data models and 2,300+ backend tests</p>
+          <p class="tech">NestJS, PostgreSQL, Prisma, React, Material UI</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="shots">
+          <img src="/img/zombie-house.webp" width="1600" height="1000" loading="lazy" alt="Inside of a house in the zombie game, seen from above" data-t-alt="img.z1">
+          <img src="/img/zombie-street.webp" width="1000" height="625" loading="lazy" alt="A neighborhood street with a bus in the zombie game" data-t-alt="img.z2">
+          <img src="/img/zombie-inventory.webp" width="1000" height="625" loading="lazy" alt="Inventory and shop receipt in the zombie game" data-t-alt="img.z3">
+        </div>
+        <div>
+          <h3 data-t="b2.t">Zombie survival game</h3>
+          <p data-t="b2.a">3D survival set in Argentina, solo or co-op: looting, crafting, building, and neighbors with their own routines. In development.</p>
+          <p data-t="b2.b">The simulation runs separately from what you see on screen, so it can be tested without opening the game.</p>
+          <p class="facts" data-t="b2.c">1,800+ commits and 480+ test scripts</p>
+          <p class="tech">Godot, GDScript, Blender</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="shots">
+          <img src="/img/catdog.webp" width="1600" height="1000" loading="lazy" alt="CatDog home page with the next dinner and a booking button" data-t-alt="img.c1">
+        </div>
+        <div>
+          <h3>CatDog</h3>
+          <p data-t="b3.a">Website and admin panel for a house that hosts 15-seat dinners. Guests book, pay, get their confirmation and pick a seat.</p>
+          <p data-t="b3.b">It also has a waiting list, automatic emails and table games for the night of the dinner.</p>
+          <p class="facts" data-t="b3.c">200+ commits</p>
+          <p class="tech">Next.js, PostgreSQL, Prisma, Mercado Pago</p>
+          <p class="links"><a href="https://github.com/Lisandro1313/catdog" data-t="codigo">View code</a></p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -97,9 +148,9 @@
     </div>
   </section>
 
-  <section class="projects" id="projects">
+  <section class="projects" id="more">
     <div class="wrap">
-      <h2 data-t="pro.t">Open source projects</h2>
+      <h2 data-t="pro.t">Smaller projects, open code</h2>
       <p class="subtitle" data-t="pro.b">Try them or read the code.</p>
       <div class="works">
         <article class="work">
@@ -108,13 +159,6 @@
           <p data-t="p1">Real-time multiplayer card game. The server validates every move and never sends other players' cards.</p>
           <p class="tech">Next.js, TypeScript, Firebase</p>
           <p class="links"><a href="https://basas-online.vercel.app/practica" data-t="jugar">Play</a><a href="https://github.com/Lisandro1313/basas-online" data-t="codigo">View code</a></p>
-        </article>
-        <article class="work">
-          <img src="/img/finanzas.webp" width="1200" height="750" loading="lazy" alt="December summary in the finance app, with sales, expenses and a daily chart" data-t-alt="img.finanzas">
-          <h3 data-t="p5.t">Small Business Ledger</h3>
-          <p data-t="p5">Sales and expenses for a small business. Two APIs and a web app, where each account can only reach its own records.</p>
-          <p class="tech">Next.js, Express, PostgreSQL</p>
-          <p class="links"><a href="https://github.com/Lisandro1313/frontend-finanzas" data-t="codigo">View code</a></p>
         </article>
         <article class="work">
           <img src="/img/penales.webp" width="1200" height="750" loading="lazy" alt="A penalty about to be taken in Penales Mundial 2026" data-t-alt="img.penales">
@@ -129,20 +173,6 @@
           <p data-t="p3">Bonus, severance, vacation, net salary and overtime under current Argentine law, with tests for the edge cases.</p>
           <p class="tech">Next.js, TypeScript</p>
           <p class="links"><a href="https://calculadora-aguinaldo.vercel.app" data-t="probar">Try it</a><a href="https://github.com/Lisandro1313/calculadora-aguinaldo" data-t="codigo">View code</a></p>
-        </article>
-        <article class="work">
-          <img src="/img/marina.webp" width="1200" height="750" loading="lazy" alt="The Marina store home page, with embroidered bikinis" data-t-alt="img.marina">
-          <h3>Marina</h3>
-          <p data-t="p4">Online store with an admin panel and orders through WhatsApp. Prices and stock are checked on the server.</p>
-          <p class="tech">Next.js, MongoDB, Cloudinary</p>
-          <p class="links"><a href="https://github.com/Lisandro1313/marina" data-t="codigo">View code</a></p>
-        </article>
-        <article class="work">
-          <img src="/img/crimegrid.webp" width="1200" height="750" loading="lazy" alt="Three CrimeGrid screens: start, puzzle and solved case" data-t-alt="img.crimegrid">
-          <h3>CrimeGrid</h3>
-          <p data-t="p6">Logic puzzles for mobile. A solver checks that each of the 17 cases has exactly one solution.</p>
-          <p class="tech">React Native, Expo</p>
-          <p class="links"><a href="https://github.com/Lisandro1313/CrimeGrid" data-t="codigo">View code</a></p>
         </article>
       </div>
       <p class="more"><a href="https://github.com/Lisandro1313?tab=repositories" data-t="mas">See all repositories on GitHub</a></p>
@@ -171,7 +201,7 @@
         <li>
           <p class="when" data-t="e4.c">Present</p>
           <div><h3 data-t="e4.t">City of La Plata</h3>
-          <p data-t="e4.d">I designed, built and launched SIGAM, which handles stock, delivery schedules and delivery notes. NestJS, PostgreSQL and React, with 2,000+ automated tests.</p></div>
+          <p data-t="e4.d">I designed, built and launched SIGAM, which handles stock, delivery schedules and delivery notes. NestJS, PostgreSQL and React, with 2,300+ automated tests.</p></div>
         </li>
       </ol>
     </div>
@@ -185,7 +215,7 @@
         <div><dt>Backend</dt><dd data-t="her.b">Node.js, NestJS, Express, Prisma, Stripe, PHP with Laravel, Python with Flask</dd></div>
         <div><dt data-t="her.d">Data</dt><dd>PostgreSQL, MySQL, MongoDB, Supabase, Firebase</dd></div>
         <div><dt data-t="her.c">Quality</dt><dd>Jest, Vitest, Playwright, GitHub Actions, Docker, Sentry</dd></div>
-        <div><dt data-t="her.f">Education</dt><dd data-t="her.u">Programmer Analyst (UNLP), BSc in Information Systems in progress. English B2.</dd></div>
+        <div><dt data-t="her.f">Education</dt><dd data-t="her.u">BSc in Information Systems (UNLP), in progress. English B2.</dd></div>
       </dl>
     </div>
   </section>

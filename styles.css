@@ -64,6 +64,15 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); }
 .cases { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
 .cases article { border-top: 2px solid var(--ink); padding: 22px 0 40px; display: grid; gap: 10px; align-content: start; }
 
+.featured { padding-block: 96px; background: var(--gray); }
+.feature { margin-top: 64px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: start; }
+.feature h3 { font-size: 1.8rem; font-weight: 800; }
+.feature > div:last-child { display: grid; gap: 14px; }
+.facts { font-weight: 700; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shots img { width: 100%; border: 1px solid var(--line); }
+.shots img:first-child { grid-column: 1 / -1; }
+
 .projects { background: var(--gray); }
 .works { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 28px; }
 .work { display: grid; gap: 8px; align-content: start; }
@@ -98,7 +107,8 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); }
   .topbar nav a { padding-block: 8px; font-size: 0.9rem; }
   .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-block: 36px 0; }
   .photo { width: min(100%, 420px); margin-inline: auto; }
-  .solved, .projects, .experience, .skills, .contact { padding-block: 64px; }
+  .featured, .solved, .projects, .experience, .skills, .contact { padding-block: 64px; }
+  .feature { grid-template-columns: 1fr; gap: 20px; }
   .skills { padding-top: 0; }
   .cases, .works { grid-template-columns: 1fr; }
   .cases article { padding-bottom: 28px; }

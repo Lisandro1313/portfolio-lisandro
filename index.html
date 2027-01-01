@@ -1,374 +1,203 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Lisandro Etcheverry — Full Stack Developer</title>
-<meta name="description" content="Lisandro Etcheverry — Full Stack Developer (React, TypeScript, Node.js/NestJS, Java/Spring Boot, PostgreSQL). Web, mobile and management systems. La Plata, Argentina." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --bg:#0a0f1e; --bg2:#0f172a; --card:#131c31; --line:#22304d;
-    --ink:#e8eef7; --muted:#93a4c0; --brand:#38bdf8; --brand2:#22c55e; --accent:#ffd34d;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-  section{padding:64px 0}
-  h2.sec{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--brand);margin-bottom:8px;font-weight:700}
-  h3.title{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:24px}
-  section p strong,.lead strong{color:var(--ink)}
-
-  /* Nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(10,15,30,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;justify-content:space-between;align-items:center;height:60px}
-  .brand{font-weight:900;font-size:18px}
-  .brand span{color:var(--brand)}
-  .nav-right{display:flex;align-items:center;gap:16px}
-  .nav-links{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--muted)}
-  .nav-links a:hover{color:var(--ink)}
-  @media(max-width:680px){.nav-links{display:none}}
-  .lang{display:flex;gap:4px}
-  .lang-btn{font-size:12px;font-weight:800;color:var(--muted);padding:5px 9px;border-radius:7px;border:1px solid var(--line);cursor:pointer;background:transparent;transition:all .15s}
-  .lang-btn.active{background:var(--brand);color:#04121a;border-color:var(--brand)}
-
-  /* Hero */
-  .hero{padding:80px 0 48px;background:radial-gradient(1200px 400px at 70% -10%,rgba(56,189,248,.16),transparent),radial-gradient(900px 400px at 0% 10%,rgba(34,197,94,.12),transparent)}
-  .hero .pill{display:inline-block;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:var(--brand);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px}
-  .hero h1{font-size:clamp(34px,7vw,60px);font-weight:900;line-height:1.05;letter-spacing:-1px}
-  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .role{font-size:clamp(16px,3vw,22px);color:var(--muted);font-weight:600;margin-top:10px}
-  .hero p.lead{margin-top:18px;max-width:620px;color:var(--muted);font-size:17px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .btn{padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid var(--line);transition:transform .1s,background .15s}
-  .btn:active{transform:scale(.97)}
-  .btn.primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#04121a;border:none}
-  .btn.ghost:hover{background:var(--card)}
-  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:14px}
-  .meta span{display:flex;align-items:center;gap:7px}
-
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .skillcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .skillcard h4{font-size:14px;color:var(--brand);margin-bottom:10px;letter-spacing:.5px}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{background:#0e1830;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s}
-  .proj:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 14px 40px rgba(2,6,23,.5)}
-  .proj .emoji{font-size:26px}
-  .proj h4{font-size:18px;font-weight:800;margin:8px 0 4px}
-  .proj .tag{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-  .proj p{color:var(--muted);font-size:14px;margin:8px 0 14px;flex:1}
-  .proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-  .proj .stack span{font-size:11px;color:var(--muted);background:#0e1830;border:1px solid var(--line);padding:3px 8px;border-radius:6px}
-  .proj .links{display:flex;gap:10px;flex-wrap:wrap}
-  .proj .links a{font-size:13px;font-weight:700;color:var(--brand)}
-  .proj .links a.demo{color:var(--brand2)}
-  .proj .links .priv{font-size:13px;color:var(--muted)}
-
-  .exp{border-left:2px solid var(--line);padding-left:22px;margin-left:6px}
-  .exp .item{position:relative;padding-bottom:26px}
-  .exp .item::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--brand);border:3px solid var(--bg)}
-  .exp .item h4{font-size:17px;font-weight:800}
-  .exp .item .when{font-size:13px;color:var(--brand);font-weight:600;margin:2px 0 6px}
-  .exp .item p{color:var(--muted);font-size:14px}
-
-  .contact{background:linear-gradient(120deg,rgba(56,189,248,.08),rgba(34,197,94,.06));border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center}
-  .contact h3{font-size:clamp(24px,4vw,34px);font-weight:900;margin-bottom:10px}
-  .contact p{color:var(--muted);margin-bottom:22px}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisandro Etcheverry, full stack developer</title>
+<meta name="description" content="Full stack developer in La Plata, Argentina, working remotely with teams in the US and Canada. React, Next.js, NestJS and PostgreSQL.">
+<meta name="theme-color" content="#f5760f">
+<link rel="canonical" href="https://portfolio-lisandro-six.vercel.app/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://portfolio-lisandro-six.vercel.app/">
+<meta property="og:title" content="Lisandro Etcheverry, full stack developer">
+<meta property="og:description" content="Working remotely with product teams in the US and Canada.">
+<meta property="og:image" content="https://portfolio-lisandro-six.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="Lisandro Etcheverry, full stack developer">
+<link rel="alternate" hreflang="en" href="https://portfolio-lisandro-six.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://portfolio-lisandro-six.vercel.app/?lang=es">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/translations.js" defer></script>
+<script src="/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#content" data-t="saltar">Skip to content</a>
 
-<nav><div class="wrap nav-in">
-  <div class="brand">Lisandro<span>.dev</span></div>
-  <div class="nav-right">
-    <div class="nav-links">
-      <a href="#sobre" data-i18n="nav.about">Sobre mí</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
-      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
-      <a href="#experiencia" data-i18n="nav.exp">Experiencia</a>
-      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
-    </div>
-    <div class="lang">
-      <button class="lang-btn" data-lang="es">ES</button>
-      <button class="lang-btn" data-lang="en">EN</button>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#hero">Lisandro Etcheverry</a>
+    <nav aria-label="Sections" data-t-label="nav">
+      <a href="#solved" data-t="nav1">What I've solved</a>
+      <a href="#projects" data-t="nav2">Projects</a>
+      <a href="#experience" data-t="nav3">Experience</a>
+      <a href="#contact" data-t="nav4">Contact</a>
+    </nav>
+    <div class="language" role="group" aria-label="Language" data-t-label="idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
   </div>
-</div></nav>
+</header>
 
-<header class="hero"><div class="wrap">
-  <span class="pill" data-i18n="hero.pill">🟢 Disponible para trabajar</span>
-  <h1>Lisandro <span class="grad">Etcheverry</span></h1>
-  <div class="role">Full Stack Developer · React · TypeScript · Node.js / NestJS · Java / Spring Boot</div>
-  <p class="lead" data-i18n="hero.lead">Trabajo en remoto con equipos de producto de Estados Unidos y Canadá, y construí el sistema con el que la Municipalidad de La Plata gestiona sus programas sociales.</p>
-  <div class="cta">
-    <a class="btn primary" href="#proyectos" data-i18n="hero.btnProjects">Ver proyectos</a>
-    <a class="btn ghost" href="mailto:lism.etcheverry@gmail.com" data-i18n="hero.btnContact">Contactarme</a>
-    <a class="btn ghost" id="cv" href="/cv-es.pdf" target="_blank" rel="noopener" data-i18n="hero.btnCV">Descargar CV</a>
-  </div>
-  <div class="meta">
-    <span data-i18n="hero.meta1">📍 La Plata, Argentina</span>
-    <span data-i18n="hero.meta2">🌐 Inglés B2</span>
-    <span data-i18n="hero.meta3">🎓 Analista Programador (UNLP) · Lic. en Sistemas en curso</span>
-  </div>
-</div></header>
-
-<section id="sobre"><div class="wrap">
-  <h2 class="sec" data-i18n="about.sec">Sobre mí</h2>
-  <h3 class="title" data-i18n="about.title">Desarrollador full-stack que termina y despliega</h3>
-  <p style="max-width:740px;color:var(--muted);font-size:17px" data-i18n="about.body">
-    Hoy trabajo en remoto para dos productos del exterior: un marketplace de servicios en <strong>Estados Unidos</strong> y un SaaS inmobiliario en <strong>Canadá</strong>. También hice los sistemas internos con los que la <strong>Municipalidad de La Plata</strong> gestiona sus programas sociales, y proyectos freelance de e-commerce, fintech, e-learning, apps móviles y juegos. Me muevo cómodo tanto en el <strong>frontend</strong> (React, Next.js, TypeScript) como en el <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL) y en el deploy.
-  </p>
-</div></section>
-
-<section id="skills" style="background:var(--bg2)"><div class="wrap">
-  <h2 class="sec" data-i18n="skills.sec">Stack</h2>
-  <h3 class="title" data-i18n="skills.title">Tecnologías que uso</h3>
-  <div class="skills">
-    <div class="skillcard"><h4 data-i18n="skills.frontend">Frontend</h4><div class="chips">
-      <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Redux</span><span class="chip">Angular</span><span class="chip">React Native</span><span class="chip">HTML/CSS</span>
-    </div></div>
-    <div class="skillcard"><h4 data-i18n="skills.backend">Backend</h4><div class="chips">
-      <span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PHP / Laravel</span><span class="chip">REST APIs</span>
-    </div></div>
-    <div class="skillcard"><h4 data-i18n="skills.db">Bases de datos</h4><div class="chips">
-      <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Supabase</span><span class="chip">Prisma</span>
-    </div></div>
-    <div class="skillcard"><h4 data-i18n="skills.tools">Herramientas & Prácticas</h4><div class="chips">
-      <span class="chip">Git</span><span class="chip">Docker</span><span class="chip">Vercel</span><span class="chip">Postman</span><span class="chip">Jira</span><span class="chip">Scrum / Agile</span>
-    </div></div>
-  </div>
-</div></section>
-
-<section id="proyectos"><div class="wrap">
-  <h2 class="sec" data-i18n="projects.sec">Portfolio</h2>
-  <h3 class="title" data-i18n="projects.title">Proyectos seleccionados</h3>
-  <div class="grid">
-
-    <div class="proj">
-      <div class="emoji">🛠️</div>
-      <span class="tag" data-i18n="projUs.tag">Trabajo remoto · EE. UU.</span>
-      <h4 data-i18n="projUs.title">Marketplace de servicios</h4>
-      <p data-i18n="projUs.desc">365 pull requests integrados y más de 610 revisiones de código en tres apps Next.js y una API NestJS. Suscripciones y cobros con Stripe, control de concurrencia en PostgreSQL, permisos y controles de CI.</p>
-      <div class="stack"><span>Next.js</span><span>NestJS</span><span>TypeScript</span><span>PostgreSQL</span><span>Stripe</span></div>
-      <div class="links"><span class="priv" data-i18n="link.private">🔒 Repo privado (cliente confidencial)</span></div>
+<main id="content">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="intro">
+        <p class="location" data-t="rol">La Plata, Argentina. Working remotely</p>
+        <h1 data-t="titulo">I'm Lisandro, a full stack developer.</h1>
+        <p class="lead" data-t="entrada">I work remotely with product teams in the US and Canada. I build Stripe billing, integrations and backends with NestJS and PostgreSQL, and interfaces with React and Next.js.</p>
+        <div class="actions">
+          <a class="button" href="mailto:lism.etcheverry@gmail.com" data-t="escribime">Email me</a>
+          <a class="button outline" id="cv" href="/cv-en.pdf" target="_blank" rel="noopener" data-t="cv">View CV (PDF)</a>
+        </div>
+        <p class="social"><a href="https://github.com/Lisandro1313">GitHub</a><a href="https://www.linkedin.com/in/lisandro-etcheverry1/">LinkedIn</a></p>
+      </div>
+      <img class="photo" src="/img/lisandro.webp" width="632" height="632" alt="Portrait of Lisandro Etcheverry" data-t-alt="foto" fetchpriority="high">
     </div>
+  </section>
 
-    <div class="proj">
-      <div class="emoji">🏢</div>
-      <span class="tag" data-i18n="projCa.tag">Trabajo remoto · Canadá</span>
-      <h4 data-i18n="projCa.title">SaaS inmobiliario</h4>
-      <p data-i18n="projCa.desc">Pagos, reservas de unidades, webhooks firmados e integraciones con CRMs como Zoho, Pipedrive, Yardi y HubSpot, en un producto en producción.</p>
-      <div class="stack"><span>Next.js</span><span>TypeScript</span><span>MongoDB</span><span>Stripe</span><span>Webhooks</span></div>
-      <div class="links"><span class="priv" data-i18n="link.private">🔒 Repo privado (cliente confidencial)</span></div>
-    </div>
-
-    <div class="proj">
-      <div class="emoji">🍽️</div>
-      <span class="tag" data-i18n="proj1.tag">Sistema de gestión · Municipal</span>
-      <h4 data-i18n="proj1.title">SIGAM — Gestión Alimentaria Municipal</h4>
-      <p data-i18n="proj1.desc">Sistema integral de gestión pública: beneficiarios, stock, remitos, depósitos, casos críticos, reportes y paneles de control. En producción, con más de 5.400 beneficiarios y 7.600 remitos, y lectura de planillas en papel con IA.</p>
-      <div class="stack"><span>React</span><span>TypeScript</span><span>NestJS</span><span>PostgreSQL</span><span>Prisma</span></div>
-      <div class="links"><span class="priv" data-i18n="proj1.link">🔒 Proyecto privado (gobierno)</span></div>
-    </div>
-
-    <div class="proj">
-      <div class="emoji">🧮</div>
-      <span class="tag">Web tool · SEO</span>
-      <h4 data-i18n="proj3.title">Calculadoras Laborales</h4>
-      <p data-i18n="proj3.desc">Suite de calculadoras (aguinaldo, sueldo neto, indemnización, vacaciones, horas extra) optimizada para SEO y monetizada con anuncios. Next.js estático, rápido.</p>
-      <div class="stack"><span>Next.js</span><span>React</span><span>TypeScript</span><span>SEO</span></div>
-      <div class="links">
-        <a class="demo" href="https://calculadora-aguinaldo.vercel.app" target="_blank" rel="noopener" data-i18n="link.view">▶ Ver demo</a>
+  <section class="solved" id="solved">
+    <div class="wrap">
+      <h2 data-t="res.t">Problems I've had to solve</h2>
+      <p class="subtitle" data-t="res.b">These are live products with private code, so here's what was going wrong and what I did.</p>
+      <div class="cases">
+        <article>
+          <h3 data-t="c1.t">Payment events that arrive late, twice or out of order</h3>
+          <p data-t="c1.d">I built subscription billing with Stripe: sign-ups, renewals, cancellations and failed payments, without relying on the order events arrive in.</p>
+          <p class="tech">Stripe, NestJS, PostgreSQL</p>
+        </article>
+        <article>
+          <h3 data-t="c2.t">Two processes touching the same record at once</h3>
+          <p data-t="c2.d">I removed race conditions in scheduled jobs and approvals using database locks, and covered them with tests against a real database.</p>
+          <p class="tech">PostgreSQL, NestJS</p>
+        </article>
+        <article>
+          <h3 data-t="c3.t">Two people trying to buy the same unit</h3>
+          <p data-t="c3.d">On a real estate SaaS, I moved amount checks to the server and made sure each unit can only go to one buyer.</p>
+          <p class="tech">Next.js, MongoDB, Stripe</p>
+        </article>
+        <article>
+          <h3 data-t="c4.t">Inventory that doesn't match the client's CRM</h3>
+          <p data-t="c4.d">I fixed syncing with Zoho, Pipedrive, Yardi, HubSpot and Salesforce, and built two new integrations, with signed webhooks and retries.</p>
+          <p class="tech">Next.js, webhooks, REST APIs</p>
+        </article>
+        <article>
+          <h3 data-t="c5.t">Migrations that break when everyone's work is merged</h3>
+          <p data-t="c5.d">I added checks that build the database from scratch on every pull request and catch out-of-order migrations.</p>
+          <p class="tech">CI, PostgreSQL</p>
+        </article>
+        <article>
+          <h3 data-t="c6.t">Paper forms that had to be typed in by hand</h3>
+          <p data-t="c6.d">AI reads the form and staff only review the result. I also built a WhatsApp scheduling assistant that hands unclear cases to a person.</p>
+          <p class="tech">NestJS, React, Gemini, WhatsApp</p>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div class="proj">
-      <div class="emoji">🎓</div>
-      <span class="tag" data-i18n="proj4.tag">E-learning · Pagos</span>
-      <h4>Campus Virtual</h4>
-      <p data-i18n="proj4.desc">Plataforma de cursos online con reproductor de video, evaluaciones, certificados y pagos integrados con MercadoPago. Roles de estudiante y profesor.</p>
-      <div class="stack"><span>React</span><span>TypeScript</span><span>Supabase</span><span>MercadoPago</span></div>
-      <div class="links">
-        <a href="https://github.com/Lisandro1313/CampusVirtual" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <h2 data-t="pro.t">Open source projects</h2>
+      <p class="subtitle" data-t="pro.b">Try them or read the code.</p>
+      <div class="works">
+        <article class="work">
+          <img src="/img/basas.webp" width="1200" height="750" loading="lazy" alt="The Basas Online table in the middle of a hand" data-t-alt="img.basas">
+          <h3>Basas Online</h3>
+          <p data-t="p1">Real-time multiplayer card game. The server validates every move and never sends other players' cards.</p>
+          <p class="tech">Next.js, TypeScript, Firebase</p>
+          <p class="links"><a href="https://github.com/Lisandro1313/basas-online" data-t="codigo">View code</a></p>
+        </article>
+        <article class="work">
+          <img src="/img/finanzas.webp" width="1200" height="750" loading="lazy" alt="December summary in the finance app, with sales, expenses and a daily chart" data-t-alt="img.finanzas">
+          <h3 data-t="p5.t">Small Business Ledger</h3>
+          <p data-t="p5">Sales and expenses for a small business. Two APIs and a web app, where each account can only reach its own records.</p>
+          <p class="tech">Next.js, Express, PostgreSQL</p>
+          <p class="links"><a href="https://github.com/Lisandro1313/frontend-finanzas" data-t="codigo">View code</a></p>
+        </article>
+        <article class="work">
+          <img src="/img/penales.webp" width="1200" height="750" loading="lazy" alt="A penalty about to be taken in Penales Mundial 2026" data-t-alt="img.penales">
+          <h3>Penales Mundial 2026</h3>
+          <p data-t="p2">Pick a team, shoot and save your way to the final. Built with plain JavaScript and Canvas, no game engine.</p>
+          <p class="tech">JavaScript, Canvas</p>
+          <p class="links"><a href="https://penales-mundial.vercel.app" data-t="jugar">Play</a><a href="https://github.com/Lisandro1313/penales-mundial" data-t="codigo">View code</a></p>
+        </article>
+        <article class="work">
+          <img src="/img/calculadoras.webp" width="1200" height="750" loading="lazy" alt="Severance and vacation calculators on a phone" data-t-alt="img.calculadoras">
+          <h3 data-t="p3.t">Labor Calculators</h3>
+          <p data-t="p3">Bonus, severance, vacation, net salary and overtime under current Argentine law, with tests for the edge cases.</p>
+          <p class="tech">Next.js, TypeScript</p>
+          <p class="links"><a href="https://calculadora-aguinaldo.vercel.app" data-t="probar">Try it</a><a href="https://github.com/Lisandro1313/calculadora-aguinaldo" data-t="codigo">View code</a></p>
+        </article>
+        <article class="work">
+          <img src="/img/marina.webp" width="1200" height="750" loading="lazy" alt="The Marina store home page, with embroidered bikinis" data-t-alt="img.marina">
+          <h3>Marina</h3>
+          <p data-t="p4">Online store with an admin panel and orders through WhatsApp. Prices and stock are checked on the server.</p>
+          <p class="tech">Next.js, MongoDB, Cloudinary</p>
+          <p class="links"><a href="https://github.com/Lisandro1313/marina" data-t="codigo">View code</a></p>
+        </article>
+        <article class="work">
+          <img src="/img/crimegrid.webp" width="1200" height="750" loading="lazy" alt="Three CrimeGrid screens: start, puzzle and solved case" data-t-alt="img.crimegrid">
+          <h3>CrimeGrid</h3>
+          <p data-t="p6">Logic puzzles for mobile. A solver checks that each of the 17 cases has exactly one solution.</p>
+          <p class="tech">React Native, Expo</p>
+          <p class="links"><a href="https://github.com/Lisandro1313/CrimeGrid" data-t="codigo">View code</a></p>
+        </article>
       </div>
+      <p class="more"><a href="https://github.com/Lisandro1313?tab=repositories" data-t="mas">See all repositories on GitHub</a></p>
     </div>
+  </section>
 
-    <div class="proj">
-      <div class="emoji">🛍️</div>
-      <span class="tag">E-commerce</span>
-      <h4 data-i18n="proj5.title">Bikimar — Tienda Online</h4>
-      <p data-i18n="proj5.desc">E-commerce con panel de administración, gestión de productos (CRUD), carga de imágenes con Cloudinary e integración directa con WhatsApp. Responsive.</p>
-      <div class="stack"><span>Next.js 14</span><span>TypeScript</span><span>MongoDB</span><span>NextAuth</span></div>
-      <div class="links">
-        <a href="https://github.com/Lisandro1313/marina" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
-      </div>
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <h2 data-t="exp.t">Experience</h2>
+      <ol>
+        <li>
+          <p class="when" data-t="e1.c">2026 to present, remote</p>
+          <div><h3 data-t="e1.t">Services marketplace, United States</h3>
+          <p data-t="e1.d">365 merged pull requests and 610+ code reviews across three Next.js apps and a NestJS API. I also wrote 30 migrations and 7 architecture decision records.</p></div>
+        </li>
+        <li>
+          <p class="when" data-t="e1.c">2026 to present, remote</p>
+          <div><h3 data-t="e2.t">Real estate SaaS, Canada</h3>
+          <p data-t="e2.d">Payments, reservations, webhooks, security and CRM integrations, on Next.js and MongoDB. 47 merged pull requests in two months.</p></div>
+        </li>
+        <li>
+          <p class="when" data-t="e3.c">2020 to present</p>
+          <div><h3 data-t="e3.t">Freelance</h3>
+          <p data-t="e3.d">Management systems, online stores and mobile apps for small businesses, including a stock, sales and installments system for a motorcycle dealer.</p></div>
+        </li>
+        <li>
+          <p class="when" data-t="e4.c">Present</p>
+          <div><h3 data-t="e4.t">City of La Plata</h3>
+          <p data-t="e4.d">I designed, built and launched SIGAM, which handles stock, delivery schedules and delivery notes. NestJS, PostgreSQL and React, with 2,000+ automated tests.</p></div>
+        </li>
+      </ol>
     </div>
+  </section>
 
-    <div class="proj">
-      <div class="emoji">🎫</div>
-      <span class="tag" data-i18n="proj6.tag">Sistema B2B</span>
-      <h4 data-i18n="proj6.title">Turnero Municipal</h4>
-      <p data-i18n="proj6.desc">Sistema de gestión de turnos y visitantes para edificio municipal: roles (recepción, pisos, admin), cola en tiempo real, chat interno y estadísticas.</p>
-      <div class="stack"><span>JavaScript</span><span>Tiempo real</span><span>Roles</span></div>
-      <div class="links">
-        <a href="https://github.com/Lisandro1313/turneroMunicipal" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
-      </div>
+  <section class="skills">
+    <div class="wrap">
+      <h2 data-t="her.t">What I work with</h2>
+      <dl>
+        <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, React Native, Tailwind, Material UI</dd></div>
+        <div><dt>Backend</dt><dd data-t="her.b">Node.js, NestJS, Express, Prisma, Stripe, PHP with Laravel, Python with Flask</dd></div>
+        <div><dt data-t="her.d">Data</dt><dd>PostgreSQL, MySQL, MongoDB, Supabase, Firebase</dd></div>
+        <div><dt data-t="her.c">Quality</dt><dd>Jest, Vitest, Playwright, GitHub Actions, Docker, Sentry</dd></div>
+        <div><dt data-t="her.f">Education</dt><dd data-t="her.u">Programmer Analyst (UNLP), BSc in Information Systems in progress. English B2.</dd></div>
+      </dl>
     </div>
+  </section>
 
-    <div class="proj">
-      <div class="emoji">🎮</div>
-      <span class="tag" data-i18n="proj2.tag">Juego HTML5</span>
-      <h4>Penales Mundial 2026</h4>
-      <p data-i18n="proj2.desc">Juego de penales con fase de grupos y eliminatorias: elegís tu selección, pateás y atajás. Canvas puro, sin dependencias, responsive. Publicado en portal de juegos.</p>
-      <div class="stack"><span>JavaScript</span><span>Canvas</span><span>HTML5</span></div>
-      <div class="links">
-        <a class="demo" href="https://penales-mundial.vercel.app" target="_blank" rel="noopener" data-i18n="link.play">▶ Jugar demo</a>
-        <a href="https://github.com/Lisandro1313/penales-mundial" target="_blank" rel="noopener" data-i18n="link.code">‹ › Código</a>
-      </div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 data-t="con.t">Get in touch</h2>
+      <p data-t="con.d">I'm open to full stack or backend roles and contract work, remote (UTC-3) or hybrid in Buenos Aires.</p>
+      <p class="email"><a href="mailto:lism.etcheverry@gmail.com">lism.etcheverry@gmail.com</a></p>
+      <p class="social"><a href="https://www.linkedin.com/in/lisandro-etcheverry1/">LinkedIn</a><a href="https://github.com/Lisandro1313">GitHub</a></p>
     </div>
-
-  </div>
-  <p style="text-align:center;margin-top:26px;color:var(--muted)" data-i18n="projects.more">
-    Más proyectos en mi <a href="https://github.com/Lisandro1313" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">GitHub →</a>
-  </p>
-</div></section>
-
-<section id="experiencia" style="background:var(--bg2)"><div class="wrap">
-  <h2 class="sec" data-i18n="exp.sec">Trayectoria</h2>
-  <h3 class="title" data-i18n="exp.title">Experiencia</h3>
-  <div class="exp">
-    <div class="item">
-      <h4 data-i18n="expUS.title">Full Stack Developer · Marketplace de servicios (EE. UU.)</h4>
-      <div class="when" data-i18n="expUS.when">Contrato remoto, confidencial · 2026 – Presente</div>
-      <p data-i18n="expUS.desc">365 pull requests integrados y más de 610 revisiones de código en tres apps Next.js y una API NestJS. Facturación con Stripe, control de concurrencia en PostgreSQL y controles de CI.</p>
-    </div>
-    <div class="item">
-      <h4 data-i18n="expCA.title">Full Stack Developer · SaaS inmobiliario (Canadá)</h4>
-      <div class="when" data-i18n="expCA.when">Contrato remoto, confidencial · 2026 – Presente</div>
-      <p data-i18n="expCA.desc">Pagos, reservas de unidades, webhooks firmados e integraciones con CRMs como Zoho, Pipedrive, Yardi y HubSpot, con Next.js y MongoDB.</p>
-    </div>
-    <div class="item">
-      <h4 data-i18n="exp1.title">Desarrollador · Soluciones Digitales</h4>
-      <div class="when" data-i18n="exp1.when">Municipalidad de La Plata — Secretaría de Desarrollo Social · Actualidad</div>
-      <p data-i18n="exp1.desc">Sistemas internos de gestión de programas sociales, seguimiento de beneficiarios, dashboards administrativos, automatización de procesos y trazabilidad. Participación end-to-end: relevamiento → producción.</p>
-    </div>
-    <div class="item">
-      <h4>Full Stack Developer · Freelance</h4>
-      <div class="when" data-i18n="exp2.when">La Plata · 2020 – Presente</div>
-      <p data-i18n="exp2.desc">Aplicaciones web, móviles y de escritorio para pymes y clientes. Frontend en React/TypeScript, APIs y backends en Node.js/NestJS y Java/Spring Boot, integración con bases SQL, paneles admin y despliegues. E-commerce, fintech, gestión y automatización.</p>
-    </div>
-    <div class="item">
-      <h4 data-i18n="exp3.title">Desarrollador de Apps Móviles · Freelance</h4>
-      <div class="when" data-i18n="exp3.when">2019 – Presente</div>
-      <p data-i18n="exp3.desc">Apps Android/iOS con React Native, Kotlin y Swift. Integración de pagos, geolocalización y notificaciones push.</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="contacto"><div class="wrap">
-  <div class="contact">
-    <h3 data-i18n="contact.title">¿Hablamos? 🚀</h3>
-    <p data-i18n="contact.body">Estoy buscando mi próximo desafío como desarrollador. Escribime y coordinamos.</p>
-    <div class="cta" style="justify-content:center">
-      <a class="btn primary" href="mailto:lism.etcheverry@gmail.com">✉ lism.etcheverry@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/lisandro-etcheverry1/" target="_blank" rel="noopener">in LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/Lisandro1313" target="_blank" rel="noopener">‹ › GitHub</a>
-    </div>
-  </div>
-</div></section>
-
-<footer><div class="wrap">© 2026 Lisandro Etcheverry · Full Stack Developer · La Plata, Argentina</div></footer>
-
-<script>
-  const I18N = {
-    es: {
-      "__title": "Lisandro Etcheverry — Desarrollador Full Stack",
-      "nav.about": "Sobre mí", "nav.skills": "Skills", "nav.projects": "Proyectos", "nav.exp": "Experiencia", "nav.contact": "Contacto",
-      "hero.pill": "🟢 Disponible para trabajar",
-      "hero.lead": "Trabajo en remoto con equipos de producto de Estados Unidos y Canadá, y construí el sistema con el que la Municipalidad de La Plata gestiona sus programas sociales.",
-      "hero.btnProjects": "Ver proyectos", "hero.btnContact": "Contactarme", "hero.btnCV": "Descargar CV",
-      "hero.meta1": "📍 La Plata, Argentina", "hero.meta2": "🌐 Inglés B2", "hero.meta3": "🎓 Analista Programador (UNLP) · Lic. en Sistemas en curso",
-      "about.sec": "Sobre mí", "about.title": "Desarrollador full-stack que termina y despliega",
-      "about.body": "Hoy trabajo en remoto para dos productos del exterior: un marketplace de servicios en <strong>Estados Unidos</strong> y un SaaS inmobiliario en <strong>Canadá</strong>. También hice los sistemas internos con los que la <strong>Municipalidad de La Plata</strong> gestiona sus programas sociales, y proyectos freelance de e-commerce, fintech, e-learning, apps móviles y juegos. Me muevo cómodo tanto en el <strong>frontend</strong> (React, Next.js, TypeScript) como en el <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL) y en el deploy.",
-      "skills.sec": "Stack", "skills.title": "Tecnologías que uso", "skills.frontend": "Frontend", "skills.backend": "Backend", "skills.db": "Bases de datos", "skills.tools": "Herramientas & Prácticas",
-      "projects.sec": "Portfolio", "projects.title": "Proyectos seleccionados",
-      "projUs.tag": "Trabajo remoto · EE. UU.", "projUs.title": "Marketplace de servicios", "projUs.desc": "365 pull requests integrados y más de 610 revisiones de código en tres apps Next.js y una API NestJS. Suscripciones y cobros con Stripe, control de concurrencia en PostgreSQL, permisos y controles de CI.",
-      "projCa.tag": "Trabajo remoto · Canadá", "projCa.title": "SaaS inmobiliario", "projCa.desc": "Pagos, reservas de unidades, webhooks firmados e integraciones con CRMs como Zoho, Pipedrive, Yardi y HubSpot, en un producto en producción.",
-      "link.private": "🔒 Repo privado (cliente confidencial)",
-      "proj1.tag": "Sistema de gestión · Municipal", "proj1.title": "SIGAM — Gestión Alimentaria Municipal", "proj1.desc": "Sistema integral de gestión pública: beneficiarios, stock, remitos, depósitos, casos críticos, reportes y paneles de control. En producción, con más de 5.400 beneficiarios y 7.600 remitos, y lectura de planillas en papel con IA.", "proj1.link": "🔒 Proyecto privado (gobierno)",
-      "proj2.tag": "Juego HTML5", "proj2.desc": "Juego de penales con fase de grupos y eliminatorias: elegís tu selección, pateás y atajás. Canvas puro, sin dependencias, responsive. Publicado en portal de juegos.",
-      "proj3.title": "Calculadoras Laborales", "proj3.desc": "Suite de calculadoras (aguinaldo, sueldo neto, indemnización, vacaciones, horas extra) optimizada para SEO y monetizada con anuncios. Next.js estático, rápido.",
-      "proj4.tag": "E-learning · Pagos", "proj4.desc": "Plataforma de cursos online con reproductor de video, evaluaciones, certificados y pagos integrados con MercadoPago. Roles de estudiante y profesor.",
-      "proj5.title": "Bikimar — Tienda Online", "proj5.desc": "E-commerce con panel de administración, gestión de productos (CRUD), carga de imágenes con Cloudinary e integración directa con WhatsApp. Responsive.",
-      "proj6.tag": "Sistema B2B", "proj6.title": "Turnero Municipal", "proj6.desc": "Sistema de gestión de turnos y visitantes para edificio municipal: roles (recepción, pisos, admin), cola en tiempo real, chat interno y estadísticas.",
-      "projects.more": 'Más proyectos en mi <a href="https://github.com/Lisandro1313" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">GitHub →</a>',
-      "link.play": "▶ Jugar demo", "link.view": "▶ Ver demo", "link.code": "‹ › Código",
-      "exp.sec": "Trayectoria", "exp.title": "Experiencia",
-      "expUS.title": "Full Stack Developer · Marketplace de servicios (EE. UU.)", "expUS.when": "Contrato remoto, confidencial · 2026 – Presente", "expUS.desc": "365 pull requests integrados y más de 610 revisiones de código en tres apps Next.js y una API NestJS. Facturación con Stripe, control de concurrencia en PostgreSQL y controles de CI.",
-      "expCA.title": "Full Stack Developer · SaaS inmobiliario (Canadá)", "expCA.when": "Contrato remoto, confidencial · 2026 – Presente", "expCA.desc": "Pagos, reservas de unidades, webhooks firmados e integraciones con CRMs como Zoho, Pipedrive, Yardi y HubSpot, con Next.js y MongoDB.",
-      "exp1.title": "Desarrollador · Soluciones Digitales", "exp1.when": "Municipalidad de La Plata — Secretaría de Desarrollo Social · Actualidad", "exp1.desc": "Sistemas internos de gestión de programas sociales, seguimiento de beneficiarios, dashboards administrativos, automatización de procesos y trazabilidad. Participación end-to-end: relevamiento → producción.",
-      "exp2.when": "La Plata · 2020 – Presente", "exp2.desc": "Aplicaciones web, móviles y de escritorio para pymes y clientes. Frontend en React/TypeScript, APIs y backends en Node.js/NestJS y Java/Spring Boot, integración con bases SQL, paneles admin y despliegues. E-commerce, fintech, gestión y automatización.",
-      "exp3.title": "Desarrollador de Apps Móviles · Freelance", "exp3.when": "2019 – Presente", "exp3.desc": "Apps Android/iOS con React Native, Kotlin y Swift. Integración de pagos, geolocalización y notificaciones push.",
-      "contact.title": "¿Hablamos? 🚀", "contact.body": "Estoy buscando mi próximo desafío como desarrollador. Escribime y coordinamos."
-    },
-    en: {
-      "__title": "Lisandro Etcheverry — Full Stack Developer",
-      "nav.about": "About", "nav.skills": "Skills", "nav.projects": "Projects", "nav.exp": "Experience", "nav.contact": "Contact",
-      "hero.pill": "🟢 Open to work",
-      "hero.lead": "I work remotely with product teams in the US and Canada, and I built the system the Municipality of La Plata uses to run its social programs.",
-      "hero.btnProjects": "View projects", "hero.btnContact": "Contact me", "hero.btnCV": "Download CV",
-      "hero.meta1": "📍 La Plata, Argentina", "hero.meta2": "🌐 English B2", "hero.meta3": "🎓 Programmer Analyst (UNLP) · BSc in Systems in progress",
-      "about.sec": "About me", "about.title": "Full-stack developer who finishes and ships",
-      "about.body": "I currently work remotely on two products abroad: a services marketplace in the <strong>United States</strong> and a real estate SaaS in <strong>Canada</strong>. I also built the internal systems the <strong>Municipality of La Plata</strong> uses to run its social programs, and freelance projects in e-commerce, fintech, e-learning, mobile apps and games. I'm comfortable both on the <strong>frontend</strong> (React, Next.js, TypeScript) and the <strong>backend</strong> (Node.js/NestJS, Java/Spring Boot, PostgreSQL), as well as deployment.",
-      "skills.sec": "Stack", "skills.title": "Technologies I use", "skills.frontend": "Frontend", "skills.backend": "Backend", "skills.db": "Databases", "skills.tools": "Tools & Practices",
-      "projects.sec": "Portfolio", "projects.title": "Selected projects",
-      "projUs.tag": "Remote work · US", "projUs.title": "Services marketplace", "projUs.desc": "365 merged pull requests and 610+ code reviews across three Next.js apps and a NestJS API. Stripe subscriptions and billing, concurrency control in PostgreSQL, permissions and CI checks.",
-      "projCa.tag": "Remote work · Canada", "projCa.title": "Real estate SaaS", "projCa.desc": "Payments, unit holds, signed webhooks and integrations with CRMs such as Zoho, Pipedrive, Yardi and HubSpot, in a live product.",
-      "link.private": "🔒 Private repo (confidential client)",
-      "proj1.tag": "Management system · Government", "proj1.title": "SIGAM — Municipal Food Management", "proj1.desc": "Comprehensive public-management system: beneficiaries, stock, delivery notes, warehouses, critical cases, reports and control panels. In production with 5,400+ beneficiaries and 7,600+ delivery notes, and AI reading of paper forms.", "proj1.link": "🔒 Private project (government)",
-      "proj2.tag": "HTML5 Game", "proj2.desc": "Penalty shootout game with group stage and knockouts: pick your national team, shoot and save. Pure canvas, no dependencies, responsive. Published on a games portal.",
-      "proj3.title": "Labor Calculators", "proj3.desc": "Suite of calculators (bonus, net salary, severance, vacation, overtime) optimized for SEO and monetized with ads. Static Next.js, fast.",
-      "proj4.tag": "E-learning · Payments", "proj4.desc": "Online course platform with video player, assessments, certificates and payments integrated with MercadoPago. Student and teacher roles.",
-      "proj5.title": "Bikimar — Online Store", "proj5.desc": "E-commerce with admin panel, product management (CRUD), image uploads with Cloudinary and direct WhatsApp integration. Responsive.",
-      "proj6.tag": "B2B System", "proj6.title": "Municipal Queue System", "proj6.desc": "Appointment and visitor management system for a municipal building: roles (reception, floors, admin), real-time queue, internal chat and statistics.",
-      "projects.more": 'More projects on my <a href="https://github.com/Lisandro1313" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">GitHub →</a>',
-      "link.play": "▶ Play demo", "link.view": "▶ View demo", "link.code": "‹ › Code",
-      "exp.sec": "Career", "exp.title": "Experience",
-      "expUS.title": "Full Stack Developer · Services marketplace (US)", "expUS.when": "Remote contract, confidential · 2026 – Present", "expUS.desc": "365 merged pull requests and 610+ code reviews across three Next.js apps and a NestJS API. Stripe billing, concurrency control in PostgreSQL and CI checks.",
-      "expCA.title": "Full Stack Developer · Real estate SaaS (Canada)", "expCA.when": "Remote contract, confidential · 2026 – Present", "expCA.desc": "Payments, unit reservations, signed webhooks and integrations with CRMs such as Zoho, Pipedrive, Yardi and HubSpot, with Next.js and MongoDB.",
-      "exp1.title": "Developer · Digital Solutions", "exp1.when": "Municipality of La Plata — Social Development Dept. · Current", "exp1.desc": "Internal systems for social-program management, beneficiary tracking, admin dashboards, process automation and traceability. End-to-end involvement: requirements → production.",
-      "exp2.when": "La Plata · 2020 – Present", "exp2.desc": "Web, mobile and desktop apps for SMEs and clients. Frontend in React/TypeScript, APIs and backends in Node.js/NestJS and Java/Spring Boot, SQL database integration, admin panels and deployments. E-commerce, fintech, management and automation.",
-      "exp3.title": "Mobile App Developer · Freelance", "exp3.when": "2019 – Present", "exp3.desc": "Android/iOS apps with React Native, Kotlin and Swift. Payments, geolocation and push notifications.",
-      "contact.title": "Let's talk? 🚀", "contact.body": "I'm looking for my next challenge as a developer. Drop me a line and let's chat."
-    }
-  };
-  function setLang(lang){
-    const dict = I18N[lang]; if(!dict) return;
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      const k = el.getAttribute('data-i18n');
-      if(dict[k] !== undefined) el.innerHTML = dict[k];
-    });
-    if(dict.__title) document.title = dict.__title;
-    document.getElementById('cv').href = '/cv-' + lang + '.pdf';
-    document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-    try { localStorage.setItem('lang', lang); } catch(e){}
-  }
-  document.querySelectorAll('.lang-btn').forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
-  });
-  var saved; try { saved = localStorage.getItem('lang'); } catch(e){}
-  setLang(saved || (navigator.language && navigator.language.toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
-</script>
-
+  </section>
+</main>
 </body>
 </html>

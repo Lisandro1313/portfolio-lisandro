@@ -19,7 +19,7 @@
     document.title = isSpanish ? spanish.tituloPagina : englishTitle;
     texts.forEach((t) => t.write(t.el, isSpanish ? (spanish[t.key] ?? t.english) : t.english));
     // "View code" alone says nothing to someone using a screen reader
-    document.querySelectorAll(".work").forEach((work) => {
+    document.querySelectorAll(".work, .feature").forEach((work) => {
       const name = work.querySelector("h3").textContent;
       work.querySelectorAll(".links a").forEach((a) => a.setAttribute("aria-label", a.textContent + ": " + name));
     });
@@ -41,6 +41,7 @@
   document.querySelectorAll("button[data-lang]").forEach((b) => {
     b.addEventListener("click", () => {
       setLanguage(b.dataset.lang);
+      history.replaceState(null, "", location.pathname + location.hash); // an old ?lang= would win on reload
       try {
         localStorage.setItem("site-lang", b.dataset.lang);
       } catch {}

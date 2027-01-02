@@ -17,7 +17,7 @@ window.SPANISH = {
   escribime: "Escribime",
   cv: "Ver CV (PDF)",
   "big.t": "Proyectos principales",
-  "big.b": "Estos tres tienen código privado. Las capturas de SIGAM y CatDog usan datos inventados.",
+  "big.b": "SIGAM y el juego tienen código privado. Las capturas de SIGAM y CatDog usan datos inventados.",
   "b1.a": "Maneja de punta a punta la entrega de alimentos a comedores: stock en dos depósitos, cronogramas, remitos, choferes, reportes y registro de actividad.",
   "b1.b": "Confirmar una entrega primero la toma y descuenta solo si alcanza, así dos clics no mueven el stock dos veces.",
   "b1.c": "Más de 1.400 commits, 150 modelos de datos y más de 2.300 tests de backend",

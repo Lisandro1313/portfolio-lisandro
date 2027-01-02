@@ -32,7 +32,7 @@
       <a href="/#projects" data-t="nav2">Projects</a>
       <a href="/#solved" data-t="nav1">What I've solved</a>
       <a href="/#experience" data-t="nav3">Experience</a>
-      <a href="/#contact" data-t="nav4">Contact</a>
+      <a href="#contact" data-t="nav4">Contact</a>
     </nav>
     <div class="language" role="group" aria-label="Language" data-t-label="idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -45,25 +45,27 @@
   <article class="case">
     <div class="wrap">
       <h1 data-t="cb.h1">Keeping a real-time card game light</h1>
-      <p class="lead" data-t="cb.lead">Basas Online is a card game for 2 to 8 people on their phones. Two of my own decisions made it slow and wasteful. This is how I fixed them.</p>
+      <p class="lead" data-t="cb.lead">Basas Online is a card game for 2 to 8 people on their phones. Two of my own decisions made it slow and wasteful. Here's how I fixed that.</p>
       <p class="tech">Next.js, TypeScript, Firestore, Cloudinary, WebRTC</p>
       <h2 data-t="cb.a">How a move reaches everyone</h2>
       <p data-t="cb.a1">The server owns the game. It checks the turn and the rules on every move, and saves the full state in Firestore, where browsers can't read it.</p>
       <p data-t="cb.a2">Players only listen to a small public document with a version number. When it changes, each browser asks the server for its own view: your hand, and only a card count for everyone else.</p>
-      <p data-t="cb.a3">Sending the state straight to the browsers would be faster, but anyone could open the developer tools and see every hand. I pay one extra request per change to keep the cards secret.</p>
+      <p data-t="cb.a3">Sending the full state straight to the browsers would be faster, but anyone could open the developer tools and see every hand. I pay one extra request per player on each change to keep the cards secret.</p>
+      <p data-t="cb.a4">Another option is one private document per player, protected by Firestore rules. It saves that request, but each move has to write every player's document.</p>
       <h2 data-t="cb.b">Photos inside the game state</h2>
       <p data-t="cb.b1">Moving between screens felt slow, mostly on phones. Each refresh downloads the whole view, and profile photos were stored inside it as text. So every move by any player sent every photo again.</p>
       <table>
-        <thead><tr><th scope="col" data-t="cb.t1">Photos in the room</th><th scope="col" data-t="cb.t2">Size of each refresh, about</th></tr></thead>
+        <thead><tr><th scope="col" data-t="cb.t1">Photos in the room</th><th scope="col" data-t="cb.t2">Approximate size of each refresh</th></tr></thead>
         <tbody>
-          <tr><th scope="row" data-t="cb.r0">None</th><td>850 bytes</td></tr>
+          <tr><th scope="row" data-t="cb.r0">None, one player waiting</th><td>850 bytes</td></tr>
           <tr><th scope="row" data-t="cb.r1">One</th><td>30 KB</td></tr>
-          <tr><th scope="row" data-t="cb.r8">Eight</th><td>240 KB</td></tr>
+          <tr><th scope="row" data-t="cb.r8">Eight, before the change</th><td>240 KB</td></tr>
+          <tr><th scope="row" data-t="cb.r9">Eight, now, at the start of a game</th><td>3.5 KB</td></tr>
         </tbody>
       </table>
       <p data-t="cb.b2">I moved the photos to Cloudinary and kept only the link, about 100 characters. The browser caches the images, so a photo is no longer downloaded on every move. The cost is depending on one more service.</p>
       <h2 data-t="cb.c">A lobby that kept asking</h2>
-      <p data-t="cb.c1">Firestore limits and charges by documents read. The room list refreshed every 5 seconds and also loaded up to 60 past games each time. Those past games alone were up to 720 reads a minute from one open tab, even if nobody was looking at it.</p>
+      <p data-t="cb.c1">Firestore limits and charges by documents read. The room list refreshed every 5 seconds and also loaded up to 60 past games each time. Those past games alone cost up to 720 reads a minute from one open tab, even if nobody was looking at it.</p>
       <ul>
         <li data-t="cb.c2">The list now refreshes every 20 seconds.</li>
         <li data-t="cb.c3">Past games load when you enter or press refresh, and 30 at most.</li>
@@ -72,15 +74,24 @@
       </ul>
       <p data-t="cb.c6">The cost is a list that can be 20 seconds behind. For choosing a room, that is fine.</p>
       <h2 data-t="cb.d">When the connection drops</h2>
-      <p data-t="cb.d1">Phones lose signal. Retrying at a fixed pace wastes battery and data, so the game waits 1, 2, 4 and 8 seconds, up to 15, and returns to normal after the first good answer.</p>
-      <h2 data-t="cb.e">What is still missing</h2>
+      <p data-t="cb.d1">Phones lose signal. Retrying at a fixed pace wastes battery and data, so the game waits 1, 2, 4 and 8 seconds, up to 15, and goes back to normal after the first successful response.</p>
+      <h2 data-t="cb.e">Known limits</h2>
       <ul>
         <li data-t="cb.e1">I measured the size of the state, but not the time saved on a real phone or the drop in daily reads.</li>
+        <li data-t="cb.e3">The growing wait covers lost connections. Error responses from the server do not trigger it yet.</li>
         <li data-t="cb.e2">Voice chat connects players directly, with no relay server, so it can fail on strict networks.</li>
       </ul>
-      <p class="links"><a href="https://basas-online.vercel.app/practica" data-t="jugar">Play</a><a href="https://github.com/Lisandro1313/basas-online/blob/main/src/lib/client/useRoom.ts" data-t="cb.code">See this code</a><a href="https://github.com/Lisandro1313/basas-online/commit/0bd2755" data-t="cb.com">The photo change</a></p>
+      <p class="links"><a href="https://basas-online.vercel.app/practica" data-t="bots">Play against bots</a><a href="https://github.com/Lisandro1313/basas-online/blob/main/src/lib/client/useRoom.ts" data-t="cb.code">See this code</a><a href="https://github.com/Lisandro1313/basas-online/commit/0bd2755" data-t="cb.com">The photo change</a></p>
     </div>
   </article>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 data-t="con.t">Get in touch</h2>
+      <p data-t="con.d">I'm open to full stack or backend roles and contract work, remote (UTC-3) or hybrid in Buenos Aires.</p>
+      <p class="email"><a href="mailto:lism.etcheverry@gmail.com">lism.etcheverry@gmail.com</a></p>
+      <p class="social"><a href="https://www.linkedin.com/in/lisandro-etcheverry1/">LinkedIn</a><a href="https://github.com/Lisandro1313">GitHub</a></p>
+    </div>
+  </section>
 </main>
 </body>
 </html>

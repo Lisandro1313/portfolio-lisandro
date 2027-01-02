@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript. No libraries, no build step.
 | `translations.js` | The Spanish version |
 | `site.js` | The language switch |
 | `styles.css` | The design |
+| `robots.txt`, `sitemap.xml` | For search engines |
 | `vercel.json` | Security headers |
 
 To run it: `npx serve`, then open the address it prints.

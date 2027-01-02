@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/translations.js" defer></script>
 <script src="/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lisandro Etcheverry","jobTitle":"Full stack developer","url":"https://portfolio-lisandro-six.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"La Plata","addressCountry":"AR"},"sameAs":["https://github.com/Lisandro1313","https://www.linkedin.com/in/lisandro-etcheverry1/"]}</script>
 </head>
 <body>
 <a class="skip" href="#content" data-t="saltar">Skip to content</a>
@@ -49,6 +50,7 @@
         <h1 data-t="titulo">I'm Lisandro, a full stack developer.</h1>
         <p class="lead" data-t="entrada">I work remotely with product teams in the US and Canada. I build Stripe billing, integrations and backends with NestJS and PostgreSQL, and interfaces with React and Next.js.</p>
         <p class="lead" data-t="prueba">On a US services marketplace I've merged 365 pull requests and reviewed 610+ from teammates.</p>
+        <p class="available" data-t="disp">Available now for contract or full-time remote work (UTC-⁠3). English B2, used every day in writing.</p>
         <div class="actions">
           <a class="button" href="mailto:lism.etcheverry@gmail.com" data-t="escribime">Email me</a>
           <a class="button outline" id="cv" href="/cv-en.pdf" target="_blank" rel="noopener" data-t="cv">View CV (PDF)</a>
@@ -66,25 +68,25 @@
 
       <article class="feature">
         <div class="shots">
-          <img src="/img/sigam-warehouses.webp" width="1600" height="1000" loading="lazy" alt="SIGAM warehouse board, with deliveries per month and overdue notes" data-t-alt="img.s1">
-          <img src="/img/sigam-schedule.webp" width="1000" height="625" loading="lazy" alt="SIGAM weekly delivery schedule" data-t-alt="img.s2">
-          <img src="/img/sigam-stock.webp" width="1000" height="625" loading="lazy" alt="SIGAM stock screen with low stock alerts" data-t-alt="img.s3">
+          <a href="/img/sigam-warehouses.webp"><img src="/img/sigam-warehouses.webp" width="1600" height="1000" loading="lazy" alt="SIGAM warehouse board, with deliveries per month and overdue notes" data-t-alt="img.s1"></a>
+          <a href="/img/sigam-schedule.webp"><img src="/img/sigam-schedule.webp" width="1000" height="625" loading="lazy" alt="SIGAM weekly delivery schedule" data-t-alt="img.s2"></a>
+          <a href="/img/sigam-stock.webp"><img src="/img/sigam-stock.webp" width="1000" height="625" loading="lazy" alt="SIGAM stock screen with low stock alerts" data-t-alt="img.s3"></a>
         </div>
         <div>
           <h3>SIGAM</h3>
           <p data-t="b1.a">Runs food deliveries to community kitchens from start to finish: stock in two warehouses, schedules, delivery notes, drivers, reports and an audit log.</p>
-          <p data-t="b1.b">Stock is deducted only when enough is available, inside one transaction, so the same goods can't be promised twice.</p>
+          <p data-t="b1.b">Confirming a delivery claims it first and takes stock only if there is enough, so two clicks can't move it twice.</p>
           <p class="facts" data-t="b1.c">1,400+ commits, 150 data models and 2,300+ backend tests</p>
           <p class="tech">NestJS, PostgreSQL, Prisma, React, Material UI</p>
-          <p class="links"><a href="/double-click.html" data-t="dc.link">Read a case: the double click</a></p>
+          <p class="links"><a href="/double-click.html" data-t="dc.link">Read the case: two clicks on the same delivery</a></p>
         </div>
       </article>
 
       <article class="feature">
         <div class="shots">
-          <img src="/img/zombie-house.webp" width="1600" height="1000" loading="lazy" alt="Inside of a house in the zombie game, seen from above" data-t-alt="img.z1">
-          <img src="/img/zombie-street.webp" width="1000" height="625" loading="lazy" alt="A neighborhood street with a bus in the zombie game" data-t-alt="img.z2">
-          <img src="/img/zombie-inventory.webp" width="1000" height="625" loading="lazy" alt="Inventory and shop receipt in the zombie game" data-t-alt="img.z3">
+          <a href="/img/zombie-house.webp"><img src="/img/zombie-house.webp" width="1600" height="1000" loading="lazy" alt="Inside of a house in the zombie game, seen from above" data-t-alt="img.z1"></a>
+          <a href="/img/zombie-street.webp"><img src="/img/zombie-street.webp" width="1000" height="625" loading="lazy" alt="A neighborhood street with a bus in the zombie game" data-t-alt="img.z2"></a>
+          <a href="/img/zombie-inventory.webp"><img src="/img/zombie-inventory.webp" width="1000" height="625" loading="lazy" alt="Inventory and shop receipt in the zombie game" data-t-alt="img.z3"></a>
         </div>
         <div>
           <h3 data-t="b2.t">Zombie survival game</h3>
@@ -97,12 +99,12 @@
 
       <article class="feature">
         <div class="shots">
-          <img src="/img/catdog.webp" width="1600" height="1000" loading="lazy" alt="CatDog home page with the next dinner and a booking button" data-t-alt="img.c1">
+          <a href="/img/catdog.webp"><img src="/img/catdog.webp" width="1600" height="1000" loading="lazy" alt="CatDog home page with the next dinner and a booking button" data-t-alt="img.c1"></a>
         </div>
         <div>
           <h3>CatDog</h3>
-          <p data-t="b3.a">Website and admin panel for a house that hosts 15-seat dinners. Guests book, pay, get their confirmation and pick a seat.</p>
-          <p data-t="b3.b">It also has a waiting list, automatic emails and table games for the night of the dinner.</p>
+          <p data-t="b3.a">Website and admin panel for a house that hosts 15-⁠seat dinners. Guests book, pay, get their confirmation and pick a seat.</p>
+          <p data-t="b3.b">It also has a waiting list, automatic emails and board games for the night of the dinner.</p>
           <p class="facts" data-t="b3.c">200+ commits</p>
           <p class="tech">Next.js, PostgreSQL, Prisma, Mercado Pago</p>
           <p class="links"><a href="https://github.com/Lisandro1313/catdog" data-t="codigo">View code</a></p>
@@ -113,8 +115,8 @@
 
   <section class="solved" id="solved">
     <div class="wrap">
-      <h2 data-t="res.t">Problems I've had to solve</h2>
-      <p class="subtitle" data-t="res.b">These are live products with private code, so here's what was going wrong and what I did.</p>
+      <h2 data-t="res.t">Problems I've solved</h2>
+      <p class="subtitle" data-t="res.b">This is private client code, so here's what was going wrong and what I did.</p>
       <div class="cases">
         <article>
           <h3 data-t="c1.t">Payment events that arrive late, twice or out of order</h3>
@@ -147,20 +149,49 @@
           <p class="tech">NestJS, React, Gemini, WhatsApp</p>
         </article>
       </div>
+      <p class="proof"><span data-t="prf">A small example you can run: 50 people reserve the same unit at once and only one gets it, with 47 tests on a real PostgreSQL database.</span> <a href="https://github.com/Lisandro1313/reservation-payments" data-t="prf.l">See Reservation Payments</a></p>
+    </div>
+  </section>
+
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <h2 data-t="exp.t">Experience</h2>
+      <ol>
+        <li>
+          <p class="when" data-t="e1.c">April 2026 to present, remote</p>
+          <div><h3 data-t="e1.t">Services marketplace, United States</h3>
+          <p data-t="e1.d">365 merged pull requests and 610+ code reviews across three Next.js apps and a NestJS API. I also wrote 30 migrations and 7 architecture decision records.</p></div>
+        </li>
+        <li>
+          <p class="when" data-t="e1.c">April 2026 to present, remote</p>
+          <div><h3 data-t="e2.t">Real estate SaaS, Canada</h3>
+          <p data-t="e2.d">Payments, reservations, webhooks, security and CRM integrations, on Next.js and MongoDB. 47 merged pull requests.</p></div>
+        </li>
+        <li>
+          <p class="when" data-t="e3.c">2020 to present</p>
+          <div><h3 data-t="e3.t">Freelance</h3>
+          <p data-t="e3.d">Management systems, online stores and mobile apps for small businesses, including a stock, sales and installments system for a motorcycle dealer.</p></div>
+        </li>
+        <li>
+          <p class="when" data-t="e4.c">Present</p>
+          <div><h3 data-t="e4.t">City of La Plata</h3>
+          <p data-t="e4.d">I designed, built and launched SIGAM, which handles stock, delivery schedules and delivery notes. NestJS, PostgreSQL and React, with 2,300+ automated tests.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section class="projects" id="more">
     <div class="wrap">
       <h2 data-t="pro.t">More projects</h2>
-      <p class="subtitle" data-t="pro.b">Some have open code, others are private. Screenshots use made-up data.</p>
+      <p class="subtitle" data-t="pro.b">Some have public code, others are private. Screenshots use made-up data.</p>
       <div class="works">
         <article class="work">
           <img src="/img/basas.webp" width="1200" height="750" loading="lazy" alt="The Basas Online table in the middle of a hand" data-t-alt="img.basas">
           <h3>Basas Online</h3>
           <p data-t="p1">Real-time multiplayer card game. The server validates every move and never sends other players' cards.</p>
           <p class="tech">Next.js, TypeScript, Firebase</p>
-          <p class="links"><a href="/basas.html" data-t="leer">Read the case</a><a href="https://basas-online.vercel.app/practica" data-t="jugar">Play</a><a href="https://github.com/Lisandro1313/basas-online" data-t="codigo">View code</a></p>
+          <p class="links"><a href="/basas.html" data-t="leer">Read the case</a><a href="https://basas-online.vercel.app/practica" data-t="bots">Play against bots</a><a href="https://github.com/Lisandro1313/basas-online" data-t="codigo">View code</a></p>
         </article>
         <article class="work">
           <img src="/img/zombolito.webp" width="1200" height="750" loading="lazy" alt="Zombolito cover, with a horde surrounding the player" data-t-alt="img.zombolito">
@@ -172,7 +203,7 @@
         <article class="work">
           <img src="/img/school.webp" width="1200" height="750" loading="lazy" alt="Student dashboard of the school platform" data-t-alt="img.school">
           <h3 data-t="m2.t">Online school</h3>
-          <p data-t="m2">Courses, live classes, quizzes, chat and certificates. Each payment is checked again with Mercado Pago before giving access.</p>
+          <p data-t="m2">Courses, live classes, quizzes, chat and certificates. Each payment is confirmed with Mercado Pago before the student gets access.</p>
           <p class="tech">React, Node.js, Socket.IO, SQLite</p>
         </article>
         <article class="work">
@@ -184,7 +215,7 @@
         <article class="work">
           <img src="/img/misfinanzas.webp" width="1200" height="750" loading="lazy" alt="Mis Finanzas dashboard, with the money that is really free to spend" data-t-alt="img.misfinanzas">
           <h3>Mis Finanzas</h3>
-          <p data-t="m4">Shows how much of your money is really free to spend. Balances are added up from every movement, never stored, so they can't drift apart. 112 tests.</p>
+          <p data-t="m4">Shows how much of your money is really free to spend. Balances are calculated from every transaction, never stored, so they can't drift apart. 112 tests.</p>
           <p class="tech">Next.js, PostgreSQL, Prisma</p>
         </article>
         <article class="work">
@@ -210,34 +241,6 @@
         </article>
       </div>
       <p class="more"><a href="https://github.com/Lisandro1313?tab=repositories" data-t="mas">See all repositories on GitHub</a></p>
-    </div>
-  </section>
-
-  <section class="experience" id="experience">
-    <div class="wrap">
-      <h2 data-t="exp.t">Experience</h2>
-      <ol>
-        <li>
-          <p class="when" data-t="e1.c">April 2026 to present, remote</p>
-          <div><h3 data-t="e1.t">Services marketplace, United States</h3>
-          <p data-t="e1.d">365 merged pull requests and 610+ code reviews across three Next.js apps and a NestJS API. I also wrote 30 migrations and 7 architecture decision records.</p></div>
-        </li>
-        <li>
-          <p class="when" data-t="e1.c">April 2026 to present, remote</p>
-          <div><h3 data-t="e2.t">Real estate SaaS, Canada</h3>
-          <p data-t="e2.d">Payments, reservations, webhooks, security and CRM integrations, on Next.js and MongoDB. 47 merged pull requests in two months.</p></div>
-        </li>
-        <li>
-          <p class="when" data-t="e3.c">2020 to present</p>
-          <div><h3 data-t="e3.t">Freelance</h3>
-          <p data-t="e3.d">Management systems, online stores and mobile apps for small businesses, including a stock, sales and installments system for a motorcycle dealer.</p></div>
-        </li>
-        <li>
-          <p class="when" data-t="e4.c">Present</p>
-          <div><h3 data-t="e4.t">City of La Plata</h3>
-          <p data-t="e4.d">I designed, built and launched SIGAM, which handles stock, delivery schedules and delivery notes. NestJS, PostgreSQL and React, with 2,300+ automated tests.</p></div>
-        </li>
-      </ol>
     </div>
   </section>
 

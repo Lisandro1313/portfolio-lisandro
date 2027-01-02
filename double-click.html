@@ -32,7 +32,7 @@
       <a href="/#projects" data-t="nav2">Projects</a>
       <a href="/#solved" data-t="nav1">What I've solved</a>
       <a href="/#experience" data-t="nav3">Experience</a>
-      <a href="/#contact" data-t="nav4">Contact</a>
+      <a href="#contact" data-t="nav4">Contact</a>
     </nav>
     <div class="language" role="group" aria-label="Language" data-t-label="idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -49,47 +49,67 @@
       <p class="tech">NestJS, Prisma, PostgreSQL</p>
       <h2 data-t="dc.a">Reading first is not enough</h2>
       <p data-t="dc.a1">The code read the note, checked that it was a draft, and then moved the stock, all inside a transaction. It looked safe.</p>
-      <pre tabindex="0"><code>const note = await tx.note.findUnique({ where: { id } });
-if (note.status !== "DRAFT") throw new Error("Already confirmed");
+      <pre tabindex="0"><code>const note = await tx.note.findUnique({
+  where: { id },
+});
+if (note.status !== "DRAFT") {
+  throw new Error("Already confirmed");
+}
 // a second click can get here too
 await tx.stock.update({
   where: { productId },
   data: { quantity: { decrement: amount } },
 });</code></pre>
-      <p data-t="dc.a2">By default, PostgreSQL lets two transactions read the same row at once. Both saw a draft, and both took the stock. Two different notes could also claim the last units of the same product and leave it below zero.</p>
+      <p data-t="dc.a2">In PostgreSQL, a plain read does not stop another transaction from reading the same row. So both clicks could see a draft, and both could take the stock. Two different notes could also claim the last units of the same product and leave it below zero.</p>
       <p data-t="dc.a3">It came up in a review of the whole system in November 2026.</p>
       <h2 data-t="dc.b">Let the write decide</h2>
-      <p data-t="dc.b1">Now the transaction claims the note before moving anything, with the condition inside the update. The second click waits for the first one, finds no draft, and stops. Stock works the same way: it only goes down if there is enough left.</p>
+      <p data-t="dc.b1">Now the transaction claims the note before moving anything, with the condition inside the update. The second click waits for the first one, checks the condition again, finds no draft, and stops. Confirming takes stock the same way: only if there is enough left. If one product fails, everything is undone.</p>
       <pre tabindex="0"><code>const claimed = await tx.note.updateMany({
   where: { id, status: "DRAFT" },
   data: { status: "CONFIRMED" },
 });
-if (claimed.count === 0) throw new Error("Already confirmed");
+if (claimed.count === 0) {
+  throw new Error("Already confirmed");
+}
 
 const taken = await tx.stock.updateMany({
-  where: { productId, quantity: { gte: amount } },
+  where: {
+    productId,
+    quantity: { gte: amount },
+  },
   data: { quantity: { decrement: amount } },
 });
-if (taken.count === 0) throw new Error("Not enough stock");</code></pre>
+if (taken.count === 0) {
+  throw new Error("Not enough stock");
+}</code></pre>
       <p data-t="dc.b2">Disabling the button helps, but it does not cover two tabs, two people or a retry after a bad connection. The rule has to live in the database write.</p>
+      <p data-t="dc.b4">Locking the note with SELECT FOR UPDATE also works. Here the conditional update does the same in one step, without a separate read. A CHECK on the stock column would not fit, because SIGAM allows negative stock on purpose when the goods have already left the warehouse and someone has to sort out the difference.</p>
       <p data-t="dc.b3">The cost is that whoever arrives second gets an error and has to look at the note again.</p>
       <h2 data-t="dc.c">Before and after</h2>
       <p data-t="dc.c1">SIGAM's own tests for this use a simulated database, which cannot show a race. So this is a small model with made-up tables, on real PostgreSQL 16, with two requests sent at once.</p>
       <table>
-        <thead><tr><th scope="col" data-t="dc.t0">One run, 200 attempts each</th><th scope="col" data-t="dc.t1">Before</th><th scope="col" data-t="dc.t2">After</th></tr></thead>
+        <thead><tr><th scope="col" data-t="dc.t0">One run, 200 attempts per case</th><th scope="col" data-t="dc.t1">Before</th><th scope="col" data-t="dc.t2">After</th></tr></thead>
         <tbody>
           <tr><th scope="row" data-t="dc.r1">Stock taken twice</th><td>198</td><td>0</td></tr>
           <tr><th scope="row" data-t="dc.r2">Stock below zero</th><td>176</td><td>0</td></tr>
         </tbody>
       </table>
-      <h2 data-t="dc.d">What is still missing</h2>
+      <h2 data-t="dc.d">Known limits</h2>
       <ul>
-        <li data-t="dc.d1">Two notes with the same products in opposite order can block each other. PostgreSQL cancels one, so stock stays right, but that person sees an error. In the model, sorting the items by product fixes it. SIGAM does not sort them yet.</li>
+        <li data-t="dc.d1">Two notes with the same products in opposite order can block each other. PostgreSQL cancels one, so stock stays right, but one person sees an error. In the model, sorting the items by product fixes it. SIGAM does not sort them yet.</li>
         <li data-t="dc.d2">SIGAM needs a test like this one against a real database.</li>
       </ul>
       <p class="links"><a href="/double-click-demo.js" data-t="dc.code">See the test script</a><a href="/#projects" data-t="dc.back">More about SIGAM</a></p>
     </div>
   </article>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 data-t="con.t">Get in touch</h2>
+      <p data-t="con.d">I'm open to full stack or backend roles and contract work, remote (UTC-3) or hybrid in Buenos Aires.</p>
+      <p class="email"><a href="mailto:lism.etcheverry@gmail.com">lism.etcheverry@gmail.com</a></p>
+      <p class="social"><a href="https://www.linkedin.com/in/lisandro-etcheverry1/">LinkedIn</a><a href="https://github.com/Lisandro1313">GitHub</a></p>
+    </div>
+  </section>
 </main>
 </body>
 </html>

@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript. No libraries, no build step.
 |---|---|
 | `index.html` | The home page, in English |
 | `basas.html` | How I made Basas Online lighter |
+| `double-click.html`, `double-click-demo.js` | How SIGAM avoids moving stock twice, and the test script |
 | `translations.js` | The Spanish version |
 | `site.js` | The language switch |
 | `styles.css` | The design |

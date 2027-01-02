@@ -1,6 +1,5 @@
 (function () {
   const spanish = window.SPANISH;
-  const englishTitle = document.title;
   const fields = [
     ["data-t", (el) => el.textContent, (el, v) => (el.textContent = v)],
     ["data-t-label", (el) => el.getAttribute("aria-label"), (el, v) => el.setAttribute("aria-label", v)],
@@ -16,14 +15,14 @@
   function setLanguage(lang) {
     const isSpanish = lang === "es";
     document.documentElement.lang = lang;
-    document.title = isSpanish ? spanish.tituloPagina : englishTitle;
     texts.forEach((t) => t.write(t.el, isSpanish ? (spanish[t.key] ?? t.english) : t.english));
     // "View code" alone says nothing to someone using a screen reader
     document.querySelectorAll(".work, .feature").forEach((work) => {
       const name = work.querySelector("h3").textContent;
       work.querySelectorAll(".links a").forEach((a) => a.setAttribute("aria-label", a.textContent + ": " + name));
     });
-    document.getElementById("cv").href = "/cv-" + lang + ".pdf";
+    const cv = document.getElementById("cv"); // only on the home page
+    if (cv) cv.href = "/cv-" + lang + ".pdf";
     document.querySelectorAll("button[data-lang]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });

@@ -6,7 +6,8 @@ Plain HTML, CSS and JavaScript. No libraries, no build step.
 
 | File | What it holds |
 |---|---|
-| `index.html` | The content, in English |
+| `index.html` | The home page, in English |
+| `basas.html` | How I made Basas Online lighter |
 | `translations.js` | The Spanish version |
 | `site.js` | The language switch |
 | `styles.css` | The design |

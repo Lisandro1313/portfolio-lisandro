@@ -71,7 +71,7 @@ window.SPANISH = {
   probar: "Probar",
   mas: "Ver todos los repositorios en GitHub",
   "exp.t": "Experiencia",
-  "e1.c": "2026 a hoy, remoto",
+  "e1.c": "Abril de 2026 a hoy, remoto",
   "e1.t": "Marketplace de servicios, Estados Unidos",
   "e1.d": "365 pull requests integrados y más de 610 revisiones del código del equipo, como parte del grupo de revisores. Tres apps Next.js y una API NestJS. 30 migraciones y 7 documentos de decisiones de arquitectura.",
   "e2.t": "SaaS inmobiliario, Canadá",

@@ -94,7 +94,7 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); }
 .work img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: var(--line); margin-bottom: 10px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 20px; font-weight: 700; }
 .links a, .more a, .proof a { color: var(--orange-text); }
-.links a { padding-block: 6px; white-space: nowrap; }
+.links a { padding-block: 6px; }
 .proof { border-top: 2px solid var(--ink); padding-top: 22px; max-width: 62ch; }
 .proof a { font-weight: 700; }
 .more { margin-top: 48px; font-weight: 700; }
@@ -131,8 +131,8 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); }
   .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-block: 36px 0; }
   .photo { width: min(100%, 420px); margin-inline: auto; }
   .featured, .solved, .projects, .experience, .skills, .contact { padding-block: 64px; }
-  .feature { grid-template-columns: 1fr; gap: 20px; }
-  .shots { grid-template-columns: 1fr; }
+  .feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .shots { grid-template-columns: minmax(0, 1fr); }
   .case pre { padding: 14px; font-size: 0.75rem; }
   .cases, .works { grid-template-columns: 1fr; }
   .cases article { padding-bottom: 28px; }

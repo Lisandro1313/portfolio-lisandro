@@ -96,7 +96,7 @@ if (taken.count === 0) {
       </table>
       <h2 data-t="dc.d">Known limits</h2>
       <ul>
-        <li data-t="dc.d1">Two notes with the same products in opposite order can block each other. PostgreSQL cancels one, so stock stays right, but one person sees an error. In the model, sorting the items by product fixes it. SIGAM does not sort them yet.</li>
+        <li data-t="dc.d1">Two notes with the same products in opposite order could block each other. PostgreSQL canceled one, so stock stayed right, but one person saw an error. Sorting the items by product fixed it in the model, and the same change is now in the SIGAM code.</li>
         <li data-t="dc.d2">SIGAM needs a test like this one against a real database.</li>
       </ul>
       <p class="links"><a href="/double-click-demo.js" data-t="dc.code">See the test script</a><a href="/#projects" data-t="dc.back">More about SIGAM</a></p>

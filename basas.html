@@ -74,11 +74,10 @@
       </ul>
       <p data-t="cb.c6">The cost is a list that can be 20 seconds behind. For choosing a room, that is fine.</p>
       <h2 data-t="cb.d">When the connection drops</h2>
-      <p data-t="cb.d1">Phones lose signal. Retrying at a fixed pace wastes battery and data, so the game waits 1, 2, 4 and 8 seconds, up to 15, and goes back to normal after the first successful response.</p>
+      <p data-t="cb.d1">Phones lose signal. Retrying at a fixed pace wastes battery and data, so the game waits 1, 2, 4 and 8 seconds, up to 15, and goes back to normal after the first successful response. The same happens if the server is down, and a small random variation keeps players from retrying all at once.</p>
       <h2 data-t="cb.e">Known limits</h2>
       <ul>
         <li data-t="cb.e1">I measured the size of the state, but not the time saved on a real phone or the drop in daily reads.</li>
-        <li data-t="cb.e3">The growing wait covers lost connections. Error responses from the server do not trigger it yet.</li>
         <li data-t="cb.e2">Voice chat connects players directly, with no relay server, so it can fail on strict networks.</li>
       </ul>
       <p class="links"><a href="https://basas-online.vercel.app/practica" data-t="bots">Play against bots</a><a href="https://github.com/Lisandro1313/basas-online/blob/main/src/lib/client/useRoom.ts" data-t="cb.code">See this code</a><a href="https://github.com/Lisandro1313/basas-online/commit/0bd2755" data-t="cb.com">The photo change</a></p>
